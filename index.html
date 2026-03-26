@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clima Chile - La Pintana y Ciudades Icónicas (MVP)</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        xintegrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <style>
+        :root {
+            --primary-color: #3f51b5;
+            --secondary-color: #090909;
+            --bg-dark: #1f2937;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        main {
+            flex-grow: 1;
+        }
+
+        .card-clima {
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: none;
+            border-radius: 12px;
+        }
+
+        .card-clima:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .bg-gradient-blue {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #5e06e2 100%);
+            color: white;
+        }
+
+        .icono-clima {
+            font-size: 3rem;
+            color: var(--secondary-color);
+        }
+
+        .navbar {
+            background-color: var(--primary-color) !important;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+        }
+
+        .footer {
+            background-color: var(--bg-dark);
+            color: white;
+            padding: 1rem 0;
+            margin-top: auto;
+        }
+    </style>
+</head>
+
+<body class="d-flex flex-column">
+
+
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="#" onclick="mostrarHome()">
+                    <span class="icono-clima me-2">🌦️</span> Clima Chile
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="#" onclick="mostrarHome()">Inicio</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" id="detalle-nav-link" style="display: none;">Detalle</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="#" data-bs-toggle="modal" data-bs-target="#acercaDeModal">Acerca
+                                de</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container py-5">
+
+        <section id="home-view">
+            <h1 class="text-center mb-4 fw-light text-primary">Pronóstico Actual en Ciudades Chilenas</h1>
+            <p class="text-center text-muted mb-5">Haz clic en cualquier tarjeta para ver el pronóstico semanal.</p>
+
+            <div class="row g-4" id="localidades-grid">
+
+            </div>
+        </section>
+
+        <section id="detalle-view" class="d-none">
+            <article class="card shadow-lg border-0 rounded-4">
+                <div class="card-body p-4 p-md-5">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h2 class="card-title fw-bold text-primary" id="detalle-ciudad-nombre"></h2>
+                        <button class="btn btn-outline-secondary" onclick="mostrarHome()">
+                            <span class="d-none d-sm-inline">Volver a Ciudades</span>
+                            <span class="d-sm-none"> Atrás</span>
+                        </button>
+                    </div>
+
+                    <div class="row mb-5 align-items-center">
+                        <div class="col-12 col-md-6 text-center text-md-start mb-4 mb-md-0">
+                            <p class="display-1 icono-clima d-inline-block me-3" id="detalle-icono">☀️</p>
+                            <p class="display-3 fw-light d-inline-block" id="detalle-temperatura">25°C</p>
+                            <p class="fs-4 text-muted" id="detalle-estado">Despejado</p>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <ul class="list-group list-group-flush border rounded-3 shadow-sm">
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Humedad: <span class="badge bg-primary rounded-pill" id="detalle-humedad">50%</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Velocidad del Viento: <span class="badge bg-primary rounded-pill"
+                                        id="detalle-viento">10 km/h</span>
+                                </li>
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    Sensación Térmica: <span class="badge bg-primary rounded-pill"
+                                        id="detalle-sensacion">26°C</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <h3 class="border-bottom pb-2 mb-3 text-secondary">Pronóstico de la Semana</h3>
+                    <div class="row g-2" id="pronostico-semanal">
+
+                    </div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container text-center">
+            <p class="mb-0">Proyecto MVP de Frontend - Clima Chile | Desarrollado por Aprendiz Novata</p>
+            <p class="mb-0 small">&copy; 2025 - Módulo 2 de Desarrollo Web.</p>
+        </div>
+    </footer>
+
+
+    <div class="modal fade" id="acercaDeModal" tabindex="-1" aria-labelledby="acercaDeModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="acercaDeModalLabel">Acerca de este Proyecto</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p>Esta es la **Versión Mínima Viable (MVP)** de una aplicación de pronóstico del clima para Chile,
+                        enfocada en Santiago (La Pintana) y otras ciudades icónicas.</p>
+                    <p>Ha sido construida utilizando:</p>
+                    <ul>
+                        <li>**HTML5 Semántico:** Para una estructura clara.</li>
+                        <li>**Bootstrap 5:** Para un diseño responsivo (mobile-first) y estilos atractivos.</li>
+                        <li>**JavaScript Básico:** Para la interacción simple (cambio de vistas Home/Detalle).</li>
+                    </ul>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        xintegrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script>
+
+    <script>
+        const datosClima = [
+            { id: 1, ciudad: "Santiago (La Pintana)", temp: 22, estado: "Despejado", icono: "☀️", humedad: "45%", viento: "8 km/h", sensacion: "23°C" },
+            { id: 2, ciudad: "Valparaíso", temp: 18, estado: "Parcialmente Nublado", icono: "🌥️", humedad: "75%", viento: "15 km/h", sensacion: "17°C" },
+            { id: 3, ciudad: "Concepción", temp: 16, estado: "Lluvias Débiles", icono: "🌧️", humedad: "80%", viento: "12 km/h", sensacion: "15°C" },
+            { id: 4, ciudad: "Antofagasta", temp: 25, estado: "Soleado", icono: "☀️", humedad: "55%", viento: "10 km/h", sensacion: "26°C" },
+            { id: 5, ciudad: "Temuco", temp: 14, estado: "Cubierto", icono: "🌫️", humedad: "85%", viento: "5 km/h", sensacion: "13°C" },
+            { id: 6, ciudad: "Puerto Montt", temp: 12, estado: "Lluvia Fuerte", icono: "⛈️", humedad: "90%", viento: "20 km/h", sensacion: "10°C" },
+            { id: 7, ciudad: "Iquique", temp: 26, estado: "Brisa Marina", icono: "🌊", humedad: "60%", viento: "18 km/h", sensacion: "25°C" },
+            { id: 8, ciudad: "La Serena", temp: 20, estado: "Nublado y Despejando", icono: "🌤️", humedad: "70%", viento: "7 km/h", sensacion: "21°C" },
+            { id: 9, ciudad: "Punta Arenas", temp: 7, estado: "Nieve Aislada", icono: "🌨️", humedad: "95%", viento: "25 km/h", sensacion: "5°C" },
+            { id: 10, ciudad: "Talca", temp: 19, estado: "Vientos Suaves", icono: "💨", humedad: "65%", viento: "10 km/h", sensacion: "18°C" }
+        ];
+
+        const diasSemana = ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"];
+        const estadosSemana = ["Despejado", "Parcialmente Nublado", "Lluvias Débiles", "Soleado", "Cubierto", "Tormenta"];
+        const iconosSemana = ["☀️", "🌤️", "🌧️", "☀️", "🌫️", "⛈️"];
+
+        const gridLocalidades = document.getElementById('localidades-grid');
+        const homeView = document.getElementById('home-view');
+        const detalleView = document.getElementById('detalle-view');
+        const detalleNavLink = document.getElementById('detalle-nav-link');
+
+        function dibujarCardsHome() {
+            gridLocalidades.innerHTML = '';
+
+            datosClima.forEach(clima => {
+                const cardHTML = `
+                    <div class="col">
+                        <article 
+                            class="card card-clima h-100 shadow-sm bg-gradient-blue text-white" 
+                            onclick="mostrarDetalle(${clima.id}, '${clima.ciudad}')" 
+                            role="button" 
+                            aria-label="Ver detalle de ${clima.ciudad}">
+                            <div class="card-body d-flex flex-column">
+                                <h3 class="card-title fw-bold">${clima.ciudad}</h3>
+                                <div class="d-flex align-items-center my-3">
+                                    <span class="icono-clima">${clima.icono}</span>
+                                    <span class="display-4 ms-3 fw-light">${clima.temp}°C</span>
+                                </div>
+                                <p class="card-text fs-5 mt-auto">${clima.estado}</p>
+                            </div>
+                        </article>
+                    </div>
+                `;
+                gridLocalidades.insertAdjacentHTML('beforeend', cardHTML);
+            });
+        }
+
+        function mostrarDetalle(id, ciudad) {
+            const data = datosClima.find(c => c.id === id);
+
+            homeView.classList.add('d-none');
+            detalleView.classList.remove('d-none');
+            detalleNavLink.style.display = 'block';
+            detalleNavLink.textContent = `Detalle de ${ciudad}`;
+            detalleNavLink.classList.add('active');
+
+            document.querySelector('.navbar-nav a[onclick="mostrarHome()"]').classList.remove('active');
+
+            document.getElementById('detalle-ciudad-nombre').textContent = data.ciudad;
+            document.getElementById('detalle-icono').textContent = data.icono;
+            document.getElementById('detalle-temperatura').textContent = `${data.temp}°C`;
+            document.getElementById('detalle-estado').textContent = data.estado;
+            document.getElementById('detalle-humedad').textContent = data.humedad;
+            document.getElementById('detalle-viento').textContent = data.viento;
+            document.getElementById('detalle-sensacion').textContent = data.sensacion;
+
+            generarPronosticoSemanal();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function mostrarHome() {
+            detalleView.classList.add('d-none');
+            homeView.classList.remove('d-none');
+            detalleNavLink.style.display = 'none';
+
+            document.querySelector('.navbar-nav a[onclick="mostrarHome()"]').classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function generarPronosticoSemanal() {
+            const contenedor = document.getElementById('pronostico-semanal');
+            contenedor.innerHTML = '';
+
+            for (let i = 0; i < 7; i++) {
+                const dia = diasSemana[i % 7];
+                const tempMin = Math.floor(Math.random() * 10 + 5);
+                const tempMax = Math.floor(Math.random() * 10 + 15);
+                const indiceEstado = Math.floor(Math.random() * estadosSemana.length);
+                const estado = estadosSemana[indiceEstado];
+                const icono = iconosSemana[indiceEstado];
+
+                const diaCardHTML = `
+                    <div class="col-6 col-sm-4 col-md-3 col-lg-2">
+                        <div class="card text-center h-100 bg-light border-0 shadow-sm p-2 rounded-3">
+                            <div class="card-body p-1">
+                                <p class="mb-1 fw-bold text-muted">${dia}</p>
+                                <p class="fs-4 mb-2">${icono}</p>
+                                <p class="mb-0 small">${estado}</p>
+                                <p class="mb-0 fw-bold">${tempMax}° / ${tempMin}°</p>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                contenedor.insertAdjacentHTML('beforeend', diaCardHTML);
+            }
+        }
+
+
+        document.addEventListener('DOMContentLoaded', () => {
+            dibujarCardsHome();
+        });
+
+    </script>
+</body>
+
+</html>
